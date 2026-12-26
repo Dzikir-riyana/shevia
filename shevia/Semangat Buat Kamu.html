@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Semangat Buat Kamu</title>
+<meta name="claude:search" content="Halaman lucu berwarna pastel berisi penyemangat. Pengunjung bisa membuka amplop, mengambil pesan dari toples, menangkap hati, dan melihat galeri polaroid.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff6f9f;--soft:#ffe3ee;--ink:#5a2a45;--kuning:#ffd66b;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Nunito,sans-serif;background:var(--soft);color:var(--ink);text-align:center;overflow-x:hidden;background-image:radial-gradient(#ffc4da 2px,transparent 2px);background-size:28px 28px}
+h1,h2{font-family:'Baloo 2',cursive;line-height:1.15}
+h1{font-size:clamp(2rem,8vw,3.6rem)} h2{font-size:clamp(1.5rem,5vw,2.2rem);margin-bottom:8px}
+section{max-width:900px;margin:0 auto;padding:48px 18px}
+button{font:800 1.05rem 'Baloo 2',cursive;background:var(--pink);color:#fff;border:0;border-radius:99px;padding:13px 26px;cursor:pointer;box-shadow:0 5px 0 #c9406d;touch-action:manipulation}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #c9406d}
+.card{background:var(--card);border-radius:28px;padding:24px;box-shadow:0 10px 30px #c9406d22}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.mochi{width:min(190px,48vw);cursor:pointer;animation:bob 2s ease-in-out infinite}
+.mochi.lompat{animation:lompat .6s}
+@keyframes bob{50%{transform:translateY(-12px) scale(1.03,.97)}}
+@keyframes lompat{40%{transform:translateY(-45px) rotate(12deg)}}
+.balon{background:#fff;border-radius:20px;padding:10px 18px;font-weight:700;min-height:44px}
+</style>
+<section class="hero">
+  <h1>Hai, <span class="nama">kamu</span>! 🌷</h1>
+  <p>Ada yang bikinin ini khusus buat kamu, biar harimu lebih cerah.</p>
+  <svg class="mochi" id="mochi" viewBox="0 0 200 180" role="button" aria-label="Sapa si mochi" tabindex="0">
+    <path d="M20 140C10 70 55 25 100 25s90 45 80 115c-5 30-155 30-160 0Z" fill="#fff"/>
+    <path d="M100 28c-4-18 8-24 20-22-1 14-9 21-20 22Z" fill="#8fd18a"/>
+    <circle cx="72" cy="95" r="9" fill="#5a2a45"/><circle cx="128" cy="95" r="9" fill="#5a2a45"/>
+    <circle cx="75" cy="92" r="3" fill="#fff"/><circle cx="131" cy="92" r="3" fill="#fff"/>
+    <ellipse cx="55" cy="115" rx="13" ry="8" fill="#ff9fc0"/><ellipse cx="145" cy="115" rx="13" ry="8" fill="#ff9fc0"/>
+    <path d="M85 110q15 18 30 0" stroke="#5a2a45" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </svg>
+  <div class="balon" id="balon" aria-live="polite">Pencet aku dong 👆</div>
+  <button onclick="document.getElementById('surat').scrollIntoView()">Mulai ✨</button>
+</section>
+
+<style>
+.amplop{font-size:5rem;background:none;box-shadow:none;padding:0;animation:bob 1.6s ease-in-out infinite}
+.amplop:active{box-shadow:none}
+#isi{display:none;margin-top:12px;font-size:1.1rem;line-height:1.7}
+</style>
+<section id="surat">
+  <h2>Ada surat nih 💌</h2>
+  <p>Ketuk amplopnya</p>
+  <button class="amplop" id="amplop" aria-label="Buka surat">💌</button>
+  <div class="card" id="isi">
+    Hai <span class="nama">kamu</span>,<br>
+    aku cuma mau bilang: kamu udah berusaha sejauh ini, dan itu keren banget. Kalau lagi capek, istirahat dulu nggak apa-apa. Pelan-pelan juga tetap maju.<br>
+    Semoga kamu senyum pas buka ini. Semangat ya! 🤍
+  </div>
+</section>
+
+<style>
+#pesan{font:800 1.3rem 'Baloo 2',cursive;min-height:110px;display:grid;place-items:center;margin:16px 0}
+</style>
+<section>
+  <h2>Toples Semangat 🫙</h2>
+  <p>Ambil satu kalau butuh tenaga tambahan</p>
+  <div class="card" id="pesan" aria-live="polite">🍬</div>
+  <button id="ambil">Ambil pesan</button>
+</section>
+
+<style>
+.galeri{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:18px;margin-top:22px}
+.polaroid{background:#fff;padding:8px 8px 10px;box-shadow:0 8px 18px #c9406d30;transform:rotate(-3deg);transition:transform .2s;cursor:pointer;border:0;border-radius:6px;color:var(--ink);font-size:.95rem}
+.polaroid:nth-child(even){transform:rotate(3deg)} .polaroid:hover{transform:scale(1.06)}
+.polaroid:active{box-shadow:0 8px 18px #c9406d30}
+.polaroid .f{aspect-ratio:1;background:#ffd0e0;display:grid;place-items:center;font-size:2.4rem;margin-bottom:8px;overflow:hidden}
+.polaroid img{width:100%;height:100%;object-fit:cover}
+dialog{margin:auto;border:0;border-radius:20px;padding:14px;max-width:92vw;background:#fff;color:var(--ink);text-align:center}
+dialog img{display:block;max-width:100%;max-height:70vh;margin:0 auto 10px}
+dialog::backdrop{background:#5a2a45cc}
+</style>
+<section>
+  <h2>Galeri Kesayangan 📸</h2>
+  <p>Ketuk fotonya buat diperbesar</p>
+  <div class="galeri" id="galeri"></div>
+</section>
+<dialog id="zoom"><div id="zoomIsi"></div><button onclick="this.closest('dialog').close()">Tutup</button></dialog>
+
+<style>
+#arena{position:relative;height:340px;overflow:hidden;margin:16px 0;padding:0;touch-action:manipulation}
+.hati{position:absolute;font-size:2.4rem;background:none;box-shadow:none;padding:4px;animation:naik 3.2s linear forwards}
+.hati:active{box-shadow:none}
+@keyframes naik{from{top:100%}to{top:-20%}}
+@media (prefers-reduced-motion:reduce){.hati{top:var(--y)}}
+</style>
+<section>
+  <h2>Tangkap Hatinya 💗</h2>
+  <p id="skor">Kumpulin 10 hati!</p>
+  <div class="card" id="arena"></div>
+  <button id="main">Main</button>
+</section>
+
+<section>
+  <div class="card">
+    <h2>Terakhir...</h2>
+    <p>Kamu nggak harus sempurna buat jadi hebat.<br>Aku dukung kamu terus, <span class="nama">kamu</span> 🌻</p><br>
+    <button id="peluk">Kirim pelukan virtual 🤗</button>
+  </div>
+</section>
+
+<style>.jatuh{position:fixed;top:-40px;pointer-events:none;animation:jatuh 2.5s linear forwards;z-index:9}@keyframes jatuh{to{transform:translateY(110vh) rotate(360deg)}}@media (prefers-reduced-motion:reduce){.jatuh{display:none}}</style>
+<script>
+// ====== GANTI DI SINI ======
+const NAMA = "kamu";
+// isi: {src:"foto1.jpg", teks:"caption"}
+const FOTO = Array.from({length:10},(_,i)=>({src:"",teks:"Foto "+(i+1)}));
+// ===========================
+const $=id=>document.getElementById(id), acak=a=>a[Math.random()*a.length|0];
+document.querySelectorAll('.nama').forEach(e=>e.textContent=NAMA);
+function hujan(){for(let i=0;i<35;i++){const s=document.createElement('span');s.className='jatuh';s.textContent=acak(['💖','🌸','✨','🌷','⭐']);s.style.left=Math.random()*95+'vw';s.style.animationDelay=Math.random()+'s';s.style.fontSize=18+Math.random()*22+'px';document.body.append(s);setTimeout(()=>s.remove(),3800)}}
+const sapa=["Hehe, geli!","Kamu lucu deh hari ini","Udah minum air belum? 💧","Senyum dulu dong 😊","Semangaaat!","Jangan lupa makan ya 🍚"];
+function colek(){const m=$('mochi');m.classList.remove('lompat');void m.getBoundingClientRect();m.classList.add('lompat');$('balon').textContent=acak(sapa)}
+$('mochi').onclick=colek;$('mochi').onkeydown=e=>{if(e.key==='Enter')colek()};
+$('amplop').onclick=()=>{$('isi').style.display='block';$('amplop').textContent='💝';hujan()};
+const pesan=["Kamu lebih kuat dari yang kamu kira 💪","Satu langkah kecil hari ini juga udah hebat 🐣","Capek itu wajar. Rebahan bentar, lanjut lagi 🛌","Senyum kamu bisa bikin hari orang jadi bagus ☀️","Nggak apa-apa pelan, yang penting jalan 🐢","Kamu pantas dapet hal-hal baik 🍀","Hari yang berat juga bakal lewat 🌈","Bangga sama kamu!  ⭐","Jangan terlalu keras sama diri sendiri ya 🤍","Hadiah hari ini: jajan yang kamu suka 🧋"];
+let terakhir='';
+$('ambil').onclick=()=>{let p;do p=acak(pesan);while(p===terakhir);$('pesan').textContent=terakhir=p};
+FOTO.forEach(f=>{const b=document.createElement('button');b.className='polaroid';const k=document.createElement('div');k.className='f';
+if(f.src){const im=new Image();im.src=f.src;im.alt=f.teks;k.append(im)}else k.textContent='📷';
+b.append(k,f.teks);b.onclick=()=>{if(!f.src)return;const im=new Image();im.src=f.src;im.alt=f.teks;$('zoomIsi').replaceChildren(im,Object.assign(document.createElement('p'),{textContent:f.teks}),document.createElement('br'));$('zoom').showModal()};$('galeri').append(b)});
+let skor=0,timer;
+$('main').onclick=()=>{clearInterval(timer);skor=0;$('arena').replaceChildren();$('skor').textContent='Skor: 0 / 10';
+timer=setInterval(()=>{const h=document.createElement('button');h.className='hati';h.textContent=acak(['💗','💖','💘']);h.setAttribute('aria-label','Tangkap hati');h.style.left=Math.random()*80+'%';h.style.setProperty('--y',Math.random()*75+'%');
+h.onpointerdown=h.onclick=()=>{if(!h.isConnected)return;h.remove();$('skor').textContent='Skor: '+(++skor)+' / 10';if(skor>=10){clearInterval(timer);$('arena').replaceChildren();$('skor').textContent='Yeay menang! Hadiahnya: semangat tanpa batas 🏆';hujan()}};
+$('arena').append(h);setTimeout(()=>h.remove(),3200)},600)};
+$('peluk').onclick=()=>{$('peluk').textContent='Pelukan terkirim! 🫂';hujan()};
+</script>
+<style>
+h1 .h{display:inline-block;animation:ombak 1.8s ease-in-out infinite}
+@keyframes ombak{30%{transform:translateY(-10px) rotate(6deg)}60%{transform:none}}
+#mochi circle{transform-box:fill-box;transform-origin:center;animation:kedip 4s infinite}
+@keyframes kedip{0%,92%,100%{transform:none}96%{transform:scaleY(.1)}}
+.terbang{position:fixed;bottom:-50px;z-index:-1;pointer-events:none;animation:terbang linear infinite}
+@keyframes terbang{50%{transform:translate(30px,-60vh) rotate(180deg)}to{transform:translate(-20px,-120vh) rotate(360deg)}}
+.muncul{opacity:0;transform:translateY(60px) scale(.9);transition:opacity .7s,transform .7s cubic-bezier(.2,1.6,.4,1)}
+.muncul.tampil{opacity:1;transform:none}
+button:not(.amplop,.polaroid,.hati){animation:denyut 1.8s ease-in-out infinite}
+@keyframes denyut{50%{scale:1.07}}
+h2{animation:goyang 3s ease-in-out infinite}
+@keyframes goyang{25%{rotate:-2deg}75%{rotate:2deg}}
+.polaroid{animation:ayun 3s ease-in-out infinite alternate;transform-origin:top center}
+@keyframes ayun{from{rotate:-2.5deg}to{rotate:2.5deg}}
+.pop{animation:pop .5s}
+@keyframes pop{0%{transform:scale(.6) rotate(-6deg)}60%{transform:scale(1.1) rotate(3deg)}}
+#isi .kata{opacity:0;display:inline-block;animation:kata .4s forwards}
+@keyframes kata{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+.percik{position:fixed;pointer-events:none;z-index:10;animation:percik .7s ease-out forwards}
+@keyframes percik{to{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
+@media (prefers-reduced-motion:reduce){.terbang,.percik{display:none}.muncul,#isi .kata{opacity:1;transform:none}}
+</style>
+<script>
+(()=>{
+const tenang=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const a=x=>x[Math.random()*x.length|0];
+// judul bergelombang
+const h1=document.querySelector('h1');
+h1.setAttribute('aria-label',h1.textContent);
+h1.replaceChildren(...h1.textContent.split(' ').flatMap((w,j)=>{const k=document.createElement('span');k.style.whiteSpace='nowrap';[...w].forEach((c,i)=>{const s=document.createElement('span');s.className='h';s.textContent=c;s.style.animationDelay=(j*4+i)*.08+'s';k.append(s)});return[k,' ']}));
+// benda melayang di latar
+for(let i=0;i<18&&!tenang;i++){const s=document.createElement('span');s.className='terbang';s.textContent=a(['🎈','💗','🌸','⭐','🦋','🍓','☁️']);s.style.left=Math.random()*95+'vw';s.style.fontSize=18+Math.random()*24+'px';s.style.animationDuration=9+Math.random()*10+'s';s.style.animationDelay=-Math.random()*18+'s';document.body.append(s)}
+// muncul saat discroll
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('tampil',e.isIntersecting)),{threshold:.08});
+document.querySelectorAll('section:not(.hero)').forEach(e=>{e.classList.add('muncul');io.observe(e)});
+// percikan tiap diketuk
+addEventListener('pointerdown',e=>{if(tenang)return;for(let i=0;i<7;i++){const s=document.createElement('span');s.className='percik';s.textContent=a(['✨','💖','⭐']);s.style.left=e.clientX-8+'px';s.style.top=e.clientY-8+'px';s.style.setProperty('--x',Math.random()*120-60+'px');s.style.setProperty('--y',Math.random()*120-60+'px');document.body.append(s);setTimeout(()=>s.remove(),700)}});
+const pop=el=>{el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')};
+document.getElementById('ambil').addEventListener('click',()=>pop(document.getElementById('pesan')));
+// surat muncul kata demi kata
+let sudah=false;
+document.getElementById('amplop').addEventListener('click',()=>{const isi=document.getElementById('isi');pop(isi);if(sudah)return;sudah=true;let n=0;
+const w=document.createTreeWalker(isi,NodeFilter.SHOW_TEXT),t=[];while(w.nextNode())t.push(w.currentNode);
+t.forEach(node=>node.replaceWith(...node.textContent.split(/(\s+)/).map(x=>{if(!x.trim())return x;const s=document.createElement('span');s.className='kata';s.textContent=x;s.style.animationDelay=n++*.09+'s';return s})))});
+document.querySelectorAll('.polaroid').forEach((p,i)=>p.style.animationDelay=-i*.4+'s');
+})();
+</script>
+</body>
+</html>
