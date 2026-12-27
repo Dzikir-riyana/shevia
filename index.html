@@ -114,9 +114,20 @@ dialog::backdrop{background:#5a2a45cc}
 <style>.jatuh{position:fixed;top:-40px;pointer-events:none;animation:jatuh 2.5s linear forwards;z-index:9}@keyframes jatuh{to{transform:translateY(110vh) rotate(360deg)}}@media (prefers-reduced-motion:reduce){.jatuh{display:none}}</style>
 <script>
 // ====== GANTI DI SINI ======
-const NAMA = "kamu";
-// isi: {src:"foto1.jpg", teks:"caption"}
-const FOTO = Array.from({length:10},(_,i)=>({src:"",teks:"Foto "+(i+1)}));
+const NAMA = "Shevia";
+// Isi galeri dengan foto yang sudah ada di folder proyek.
+const FOTO = [
+  {src:"WhatsApp Image 2026-12-25 at 00.03.30.jpeg",teks:"Foto 1"},
+  {src:"WhatsApp Image 2026-12-25 at 00.03.31.jpeg",teks:"Foto 2"},
+  {src:"WhatsApp Image 2026-12-25 at 00.03.33.jpeg",teks:"Foto 3"},
+  {src:"WhatsApp Image 2026-12-25 at 00.03.33 (1).jpeg",teks:"Foto 4"},
+  {src:"WhatsApp Image 2026-12-25 at 00.03.34.jpeg",teks:"Foto 5"},
+  {src:"WhatsApp Image 2026-12-25 at 00.03.34 (1).jpeg",teks:"Foto 6"},
+  {src:"WhatsApp Image 2026-12-25 at 00.03.35.jpeg",teks:"Foto 7"},
+  {src:"WhatsApp Image 2026-12-25 at 00.03.35 (1).jpeg",teks:"Foto 8"},
+  {src:"WhatsApp Image 2026-12-25 at 00.03.38.jpeg",teks:"Foto 9"},
+  {src:"WhatsApp Image 2026-12-25 at 00.04.00.jpeg",teks:"Foto 10"}
+];
 // ===========================
 const $=id=>document.getElementById(id), acak=a=>a[Math.random()*a.length|0];
 document.querySelectorAll('.nama').forEach(e=>e.textContent=NAMA);
